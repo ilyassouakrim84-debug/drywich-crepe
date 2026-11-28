@@ -1,0 +1,1087 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drywich Crepe | درايويتش كريب - مراكش</title>
+    
+    <!-- Google Fonts: Cairo & Tajawal for Arabic, Playfair Display & Poppins for Latin -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        choco: {
+                            950: '#1A0E09',
+                            900: '#2C1A12',
+                            800: '#3E251A',
+                            700: '#563425',
+                            600: '#724632',
+                        },
+                        crepe: {
+                            50: '#FFFBF5',
+                            100: '#FDF4E3',
+                            200: '#FAE5C3',
+                            400: '#F2B866',
+                            500: '#E89E3C',
+                            600: '#D4821E',
+                        },
+                        caramel: '#C86D2D',
+                    },
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        latin: ['Poppins', 'sans-serif'],
+                        serifLatin: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'warm': '0 10px 30px -5px rgba(44, 26, 18, 0.12)',
+                        'warm-lg': '0 20px 40px -10px rgba(44, 26, 18, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-crepe-50 text-choco-900 font-arabic antialiased selection:bg-crepe-500 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-crepe-50/90 backdrop-blur-md border-b border-crepe-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crepe-500 to-caramel flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-stroopwafel text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serifLatin font-bold text-xl tracking-wide text-choco-900 leading-none">Drywich Crepe</span>
+                        <span class="text-xs font-bold text-crepe-600 mt-1">درايويتش كريب • مراكش</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-choco-800">
+                    <a href="#home" class="hover:text-crepe-600 transition-colors py-2">الرئيسية</a>
+                    <a href="#menu" class="hover:text-crepe-600 transition-colors py-2">القائمة <span class="font-latin text-xs text-choco-600/70">(Menu)</span></a>
+                    <a href="#hours-location" class="hover:text-crepe-600 transition-colors py-2">أوقات العمل</a>
+                    <a href="#hours-location" class="hover:text-crepe-600 transition-colors py-2">الموقع والتواصل</a>
+                </nav>
+
+                <!-- Action Buttons (Cart + WhatsApp + Mobile Menu Toggle) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Floating/Header Cart Trigger -->
+                    <button onclick="toggleCartDrawer()" aria-label="سلة الطلبات" class="relative p-3 rounded-xl bg-crepe-100 hover:bg-crepe-200 text-choco-900 transition-colors">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="header-cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-caramel text-white font-latin text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                    </button>
+
+                    <!-- WhatsApp Direct CTA -->
+                    <a href="https://wa.me/212772712320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Drywich%20Crepe%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%AF%D9%8A%D8%B1%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-3 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>اطلب عبر واتساب</span>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="القائمة" class="md:hidden p-3 rounded-xl bg-choco-900 text-crepe-50 hover:bg-choco-800 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-crepe-50 border-t border-crepe-200 px-4 pt-3 pb-6 space-y-2 shadow-warm">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-choco-900 hover:bg-crepe-100">الرئيسية</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-choco-900 hover:bg-crepe-100">القائمة (Menu)</a>
+            <a href="#hours-location" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-choco-900 hover:bg-crepe-100">أوقات العمل</a>
+            <a href="#hours-location" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-choco-900 hover:bg-crepe-100">الموقع والتواصل</a>
+            <div class="pt-2">
+                <a href="https://wa.me/212772712320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Drywich%20Crepe%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%AF%D9%8A%D8%B1%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8" 
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center gap-2 bg-emerald-600 text-white font-bold py-3.5 rounded-xl shadow-md">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>اطلب دابا عبر واتساب</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <!-- Decorative Background Blobs -->
+        <div class="absolute top-0 right-0 -z-10 w-72 h-72 sm:w-96 sm:h-96 bg-crepe-400/20 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4"></div>
+        <div class="absolute bottom-0 left-0 -z-10 w-80 h-80 sm:w-[30rem] sm:h-[30rem] bg-caramel/15 rounded-full blur-3xl -translate-x-1/3 translate-y-1/4"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Hero Text Content (7 cols) -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <!-- Rating & Location Pill -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white border border-crepe-200 px-4 py-2 rounded-full shadow-sm">
+                        <span class="flex items-center gap-1 text-amber-500 font-bold text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <span class="font-latin text-choco-900">4.9/5</span>
+                        </span>
+                        <span class="text-crepe-200">|</span>
+                        <span class="text-xs sm:text-sm font-semibold text-choco-700">أكثر من <span class="font-latin font-bold">+120</span> تقييم إيجابي في مراكش</span>
+                    </div>
+
+                    <!-- Main Bilingual Headline -->
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-choco-900 leading-tight">
+                        <span class="block font-serifLatin text-crepe-600 text-2xl sm:text-4xl mb-2 tracking-wide">Drywich Crepe</span>
+                        تجربة الكريب والقهوة على أصولها في <span class="relative inline-block text-caramel">
+                            مراكش
+                            <svg class="w-full h-3 absolute -bottom-1 right-0 text-crepe-400/60" viewBox="0 0 100 12" preserveAspectRatio="none">
+                                <path d="M0,8 Q50,0 100,8" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-base sm:text-lg text-choco-700/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        استمتع بألذ كريب فرنسي مقرمش ومحشو بأجود أنواع الشوكولاتة، الفواكه الطازجة، والأملو المغربي الأصيل، مع فنجان قهوة مختصة في أجواء دافئة ومريحة.
+                        <span class="block font-latin text-sm text-choco-600/80 mt-2">Crêpes artisanales, gaufres croustillantes & café de spécialité à Marrakech.</span>
+                    </p>
+
+                    <!-- Primary & Secondary CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-choco-900 hover:bg-choco-800 text-crepe-50 font-bold text-base px-8 py-4 rounded-2xl shadow-warm-lg transition-all transform hover:-translate-y-1">
+                            <i class="fa-solid fa-utensils text-crepe-400"></i>
+                            <span>اكتشف القائمة</span>
+                        </a>
+                        <a href="https://wa.me/212772712320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Drywich%20Crepe%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D9%86%D8%AF%D9%83%D9%85" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-l from-crepe-500 to-caramel hover:opacity-95 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-warm transition-all transform hover:-translate-y-1">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>اطلب دابا عبر واتساب</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Status Pill -->
+                    <div class="pt-2 flex items-center justify-center lg:justify-start gap-2 text-sm font-semibold text-choco-700">
+                        <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="live-status-text">نستقبلكم يومياً من الإثنين للسبت (16:00 - 00:00)</span>
+                    </div>
+                </div>
+
+                <!-- Hero Custom SVG Illustration Art (5 cols) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square bg-gradient-to-br from-crepe-100 to-crepe-200/70 rounded-[2.5rem] p-6 sm:p-8 shadow-warm-lg border border-white flex items-center justify-center">
+                        
+                        <!-- Floating Badge Top Right -->
+                        <div class="absolute -top-4 -right-2 sm:-right-4 bg-white px-4 py-2.5 rounded-2xl shadow-warm border border-crepe-100 flex items-center gap-2.5 z-10">
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-choco-600 font-semibold">يُحضّر أمامك</p>
+                                <p class="text-sm font-extrabold text-choco-900">100% طازج</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge Bottom Left -->
+                        <div class="absolute -bottom-4 -left-2 sm:-left-4 bg-choco-900 text-crepe-50 px-4 py-2.5 rounded-2xl shadow-warm flex items-center gap-2.5 z-10">
+                            <div class="w-9 h-9 rounded-xl bg-crepe-500/20 text-crepe-400 flex items-center justify-center">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-crepe-200">قهوة مختصة</p>
+                                <p class="text-sm font-latin font-bold text-white">Specialty Coffee</p>
+                            </div>
+                        </div>
+
+                        <!-- Custom Detailed SVG Art: Golden Folded Crepe with Melted Chocolate, Strawberries & Espresso Cup -->
+                        <svg viewBox="0 0 400 400" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="plateGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="85%" stop-color="#F7EFE2"/>
+                                    <stop offset="100%" stop-color="#E6D5BC"/>
+                                </radialGradient>
+                                <linearGradient id="crepeGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F6C87A"/>
+                                    <stop offset="50%" stop-color="#E89E3C"/>
+                                    <stop offset="100%" stop-color="#C8751E"/>
+                                </linearGradient>
+                                <linearGradient id="crepeInner" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FCE3B4"/>
+                                    <stop offset="100%" stop-color="#E8A448"/>
+                                </linearGradient>
+                                <linearGradient id="chocoDrizzle" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#4A2818"/>
+                                    <stop offset="50%" stop-color="#2C1A12"/>
+                                    <stop offset="100%" stop-color="#1E100A"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Ceramic Plate -->
+                            <ellipse cx="195" cy="245" rx="165" ry="110" fill="url(#plateGrad)" stroke="#E5D3B3" stroke-width="3"/>
+                            <ellipse cx="195" cy="245" rx="125" ry="78" fill="none" stroke="#EEDFC7" stroke-width="2" stroke-dasharray="6 4"/>
+
+                            <!-- Folded Triangle Golden Crepe Layer 1 (Back) -->
+                            <path d="M90,235 Q185,115 295,180 Q245,275 90,235 Z" fill="url(#crepeInner)" stroke="#D4821E" stroke-width="2"/>
+                            
+                            <!-- Crepe Golden Brown Spots (Texture) -->
+                            <circle cx="170" cy="180" r="6" fill="#C4711B" opacity="0.35"/>
+                            <circle cx="205" cy="165" r="9" fill="#C4711B" opacity="0.3"/>
+                            <circle cx="235" cy="185" r="5" fill="#C4711B" opacity="0.35"/>
+
+                            <!-- Folded Triangle Golden Crepe Layer 2 (Front Overlap) -->
+                            <path d="M85,240 Q195,155 305,215 Q225,305 85,240 Z" fill="url(#crepeGold)" stroke="#B86B14" stroke-width="2"/>
+                            <circle cx="160" cy="225" r="8" fill="#A65B10" opacity="0.3"/>
+                            <circle cx="215" cy="220" r="11" fill="#A65B10" opacity="0.25"/>
+                            <circle cx="190" cy="250" r="6" fill="#A65B10" opacity="0.3"/>
+
+                            <!-- Fresh Banana Slices -->
+                            <g transform="translate(135, 195) rotate(-15)">
+                                <ellipse cx="0" cy="0" rx="18" ry="12" fill="#FFF7D6" stroke="#E6C665" stroke-width="2.5"/>
+                                <circle cx="-4" cy="-2" r="1.5" fill="#C9A84A"/>
+                                <circle cx="4" cy="2" r="1.5" fill="#C9A84A"/>
+                                <circle cx="2" cy="-4" r="1.5" fill="#C9A84A"/>
+                            </g>
+                            <g transform="translate(245, 190) rotate(20)">
+                                <ellipse cx="0" cy="0" rx="18" ry="12" fill="#FFF7D6" stroke="#E6C665" stroke-width="2.5"/>
+                                <circle cx="-3" cy="1" r="1.5" fill="#C9A84A"/>
+                                <circle cx="4" cy="-2" r="1.5" fill="#C9A84A"/>
+                            </g>
+
+                            <!-- Fresh Strawberries -->
+                            <g transform="translate(195, 175)">
+                                <path d="M0,-16 C14,-16 18,2 0,18 C-18,2 -14,-16 0,-16 Z" fill="#E13646"/>
+                                <path d="M-10,-15 Q0,-8 10,-15 Q4,-22 0,-16 Q-4,-22 -10,-15 Z" fill="#3B8E46"/>
+                                <circle cx="-5" cy="-4" r="1.2" fill="#FFD166"/>
+                                <circle cx="5" cy="-4" r="1.2" fill="#FFD166"/>
+                                <circle cx="0" cy="3" r="1.2" fill="#FFD166"/>
+                                <circle cx="-4" cy="8" r="1.2" fill="#FFD166"/>
+                                <circle cx="4" cy="8" r="1.2" fill="#FFD166"/>
+                            </g>
+
+                            <!-- Rich Melted Chocolate Drizzle Zig-Zag -->
+                            <path d="M120,220 C145,190 155,245 175,205 C195,175 200,255 225,210 C245,180 255,245 275,215" 
+                                  fill="none" stroke="url(#chocoDrizzle)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Glossy Highlight on Chocolate -->
+                            <path d="M122,218 C145,188 155,243 175,203 C195,173 200,253 225,208" 
+                                  fill="none" stroke="#7A4B36" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+                            <!-- Artisan Coffee Cup (Top Left Background) -->
+                            <g transform="translate(95, 95)">
+                                <!-- Steam Waves -->
+                                <path d="M-12,-25 Q-18,-40 -10,-52" fill="none" stroke="#C86D2D" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                                <path d="M4,-28 Q12,-43 2,-56" fill="none" stroke="#C86D2D" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                                <!-- Saucer -->
+                                <ellipse cx="0" cy="36" rx="44" ry="14" fill="#FFFFFF" stroke="#DFCBB0" stroke-width="2"/>
+                                <!-- Cup Handle -->
+                                <path d="M30,6 C46,6 46,26 28,26" fill="none" stroke="#2C1A12" stroke-width="6" stroke-linecap="round"/>
+                                <!-- Cup Body -->
+                                <path d="M-32,0 L32,0 C30,28 18,36 0,36 C-18,36 -30,28 -32,0 Z" fill="#2C1A12"/>
+                                <!-- Coffee Rim & Crema Latte Art -->
+                                <ellipse cx="0" cy="0" rx="32" ry="10" fill="#FFFFFF"/>
+                                <ellipse cx="0" cy="0" rx="28" ry="8" fill="#8C5230"/>
+                                <!-- Latte Heart -->
+                                <path d="M0,4 C-6,-1 -8,-5 -4,-6 C-1,-7 0,-4 0,-4 C0,-4 1,-7 4,-6 C8,-5 6,-1 0,4 Z" fill="#FFFBF5"/>
+                            </g>
+
+                            <!-- Crushed Nuts / Pistachio Crumbs -->
+                            <circle cx="155" cy="245" r="2.5" fill="#8AB858"/>
+                            <circle cx="235" cy="235" r="2.5" fill="#8AB858"/>
+                            <circle cx="185" cy="235" r="2" fill="#F4D35E"/>
+                            <circle cx="210" cy="248" r="2.5" fill="#8AB858"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. HIGHLIGHTS & VIBE STRIP ==================== -->
+    <section class="py-8 bg-choco-900 text-crepe-50 border-y border-choco-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Highlight 1 -->
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-choco-800/60 border border-choco-700/60 hover:border-crepe-500/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-crepe-500/20 text-crepe-400 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-stroopwafel"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-white">كريب طازج ومقرمش</h3>
+                        <p class="text-xs text-crepe-200/80 mt-0.5">عجينة محضرة يومياً بمكونات طبيعية</p>
+                    </div>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-choco-800/60 border border-choco-700/60 hover:border-crepe-500/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-crepe-500/20 text-crepe-400 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-mug-saucer"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-white">قهوة مختصة ومشروبات</h3>
+                        <p class="text-xs text-crepe-200/80 mt-0.5">إسبريسو، كابتشينو وعصائر طازجة</p>
+                    </div>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-choco-800/60 border border-choco-700/60 hover:border-crepe-500/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-crepe-500/20 text-crepe-400 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-white">جلسة مريحة للشباب والعائلات</h3>
+                        <p class="text-xs text-crepe-200/80 mt-0.5">أجواء مراكشية دافئة وخدمة راقية</p>
+                    </div>
+                </div>
+
+                <!-- Highlight 4 -->
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-choco-800/60 border border-choco-700/60 hover:border-crepe-500/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-crepe-500/20 text-crepe-400 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-white">توصيل سريع وأكل في المحل</h3>
+                        <p class="text-xs text-crepe-200/80 mt-0.5">اطلب مباشرة ويوصلك سخون لدارك</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE MENU SECTION ==================== -->
+    <section id="menu" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block font-latin uppercase tracking-widest text-xs font-bold text-caramel bg-crepe-100 px-3.5 py-1.5 rounded-full mb-3">
+                    Notre Carte • القائمة
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-choco-900">اكتشف تشكيلة Drywich Crepe</h2>
+                <p class="text-choco-700/80 mt-3 text-sm sm:text-base">
+                    اختر أطباقك المفضلة وأضفها للسلة لإرسال طلبك مباشرة عبر الواتساب بضغطة زر واحدة.
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="menu-tabs" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+                <button onclick="filterMenu('all')" data-cat="all" class="menu-tab active px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-choco-900 text-white shadow-md">
+                    الكل <span class="font-latin text-xs opacity-75">(Tout)</span>
+                </button>
+                <button onclick="filterMenu('sweet')" data-cat="sweet" class="menu-tab px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-white text-choco-800 hover:bg-crepe-100 border border-crepe-200">
+                    🍫 كريب حلو
+                </button>
+                <button onclick="filterMenu('savory')" data-cat="savory" class="menu-tab px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-white text-choco-800 hover:bg-crepe-100 border border-crepe-200">
+                    🧀 كريب مالح
+                </button>
+                <button onclick="filterMenu('waffle')" data-cat="waffle" class="menu-tab px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-white text-choco-800 hover:bg-crepe-100 border border-crepe-200">
+                    🧇 وافل وبانكيك
+                </button>
+                <button onclick="filterMenu('drinks')" data-cat="drinks" class="menu-tab px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-white text-choco-800 hover:bg-crepe-100 border border-crepe-200">
+                    ☕ قهوة ومشروبات
+                </button>
+            </div>
+
+            <!-- Menu Cards Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 5. INFO, OPENING HOURS & LOCATION SECTION ==================== -->
+    <section id="hours-location" class="py-16 lg:py-24 bg-crepe-100/70 border-t border-crepe-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block font-latin uppercase tracking-widest text-xs font-bold text-caramel bg-white px-3.5 py-1.5 rounded-full mb-3 shadow-sm">
+                    Infos & Horaires • مرحباً بكم
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-choco-900">أوقات العمل والموقع في مراكش</h2>
+                <p class="text-choco-700/80 mt-2 text-sm sm:text-base">زورونا في المحل أو تواصلوا معنا للحجز والطلبات السريعة</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Opening Hours Card (5 cols) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-warm border border-crepe-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-crepe-100 text-caramel flex items-center justify-center text-xl">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-extrabold text-choco-900">أوقات العمل</h3>
+                                    <span class="font-latin text-xs text-choco-600 font-medium">Horaires d'ouverture</span>
+                                </div>
+                            </div>
+                            <span id="schedule-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                مفتوح
+                            </span>
+                        </div>
+
+                        <!-- Schedule Table -->
+                        <div class="divide-y divide-crepe-100 text-sm sm:text-base">
+                            <div class="py-3.5 flex items-center justify-between">
+                                <span class="font-bold text-choco-900">الإثنين <span class="font-latin text-xs text-choco-500 font-normal">(Lundi)</span></span>
+                                <span class="font-latin font-bold text-choco-800 bg-crepe-50 px-3 py-1 rounded-lg border border-crepe-200/60" dir="ltr">16:00 - 00:00</span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between">
+                                <span class="font-bold text-choco-900">الثلاثاء <span class="font-latin text-xs text-choco-500 font-normal">(Mardi)</span></span>
+                                <span class="font-latin font-bold text-choco-800 bg-crepe-50 px-3 py-1 rounded-lg border border-crepe-200/60" dir="ltr">16:00 - 00:00</span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between">
+                                <span class="font-bold text-choco-900">الأربعاء <span class="font-latin text-xs text-choco-500 font-normal">(Mercredi)</span></span>
+                                <span class="font-latin font-bold text-choco-800 bg-crepe-50 px-3 py-1 rounded-lg border border-crepe-200/60" dir="ltr">16:00 - 00:00</span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between">
+                                <span class="font-bold text-choco-900">الخميس <span class="font-latin text-xs text-choco-500 font-normal">(Jeudi)</span></span>
+                                <span class="font-latin font-bold text-choco-800 bg-crepe-50 px-3 py-1 rounded-lg border border-crepe-200/60" dir="ltr">16:00 - 00:00</span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between">
+                                <span class="font-bold text-choco-900">الجمعة <span class="font-latin text-xs text-choco-500 font-normal">(Vendredi)</span></span>
+                                <span class="font-latin font-bold text-choco-800 bg-crepe-50 px-3 py-1 rounded-lg border border-crepe-200/60" dir="ltr">16:00 - 00:00</span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between">
+                                <span class="font-bold text-choco-900">السبت <span class="font-latin text-xs text-choco-500 font-normal">(Samedi)</span></span>
+                                <span class="font-latin font-bold text-choco-800 bg-crepe-50 px-3 py-1 rounded-lg border border-crepe-200/60" dir="ltr">16:00 - 00:00</span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between">
+                                <span class="font-bold text-rose-700">الأحد <span class="font-latin text-xs text-rose-500 font-normal">(Dimanche)</span></span>
+                                <span class="font-bold text-rose-700 bg-rose-50 px-3 py-1 rounded-lg border border-rose-200">مغلق (Fermé)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Options Badges -->
+                    <div class="mt-6 pt-5 border-t border-crepe-200">
+                        <p class="text-xs font-bold text-choco-600 mb-3">خيارات الخدمة المتوفرة (Services) :</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-crepe-100 text-choco-900 px-3 py-1.5 rounded-xl">
+                                <i class="fa-solid fa-check text-emerald-600"></i> أكل في المحل (Dine-in)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-crepe-100 text-choco-900 px-3 py-1.5 rounded-xl">
+                                <i class="fa-solid fa-check text-emerald-600"></i> سفري (Takeout)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-crepe-100 text-choco-900 px-3 py-1.5 rounded-xl">
+                                <i class="fa-solid fa-check text-emerald-600"></i> توصيل (Delivery)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-crepe-100 text-choco-900 px-3 py-1.5 rounded-xl">
+                                <i class="fa-solid fa-shield-heart text-emerald-600"></i> توصيل بدون تلامس
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location & Contact Card (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-warm border border-crepe-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-crepe-100 text-caramel flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-extrabold text-choco-900">الموقع والتواصل المباشر</h3>
+                                <span class="font-latin text-xs text-choco-600 font-medium">Adresse & Contact à Marrakech</span>
+                            </div>
+                        </div>
+
+                        <!-- Contact Details Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                            <!-- Address Box -->
+                            <div class="p-4 rounded-2xl bg-crepe-50 border border-crepe-200/80">
+                                <p class="text-xs font-bold text-caramel mb-1">العنوان (Adresse)</p>
+                                <p class="font-extrabold text-choco-900 text-base">رقم 123، مراكش 40000</p>
+                                <p class="font-latin text-xs text-choco-600 mt-0.5">N° 123, Marrakesh 40000, Maroc</p>
+                            </div>
+
+                            <!-- Phone Box -->
+                            <div class="p-4 rounded-2xl bg-crepe-50 border border-crepe-200/80">
+                                <p class="text-xs font-bold text-caramel mb-1">الهاتف والواتساب (Téléphone)</p>
+                                <a href="tel:+212772712320" dir="ltr" class="inline-block font-latin font-extrabold text-choco-900 hover:text-caramel text-lg transition-colors">
+                                    07 72 71 23 20
+                                </a>
+                                <p class="text-xs text-choco-600 mt-0.5">اتصال مباشر أو رسالة واتساب</p>
+                            </div>
+                        </div>
+
+                        <!-- Stylized Interactive Map Visual Card -->
+                        <div class="relative rounded-2xl overflow-hidden border border-crepe-200 bg-crepe-100 h-60 sm:h-64 flex flex-col items-center justify-center p-6 text-center group">
+                            <!-- Decorative Map Grid SVG Background -->
+                            <svg class="absolute inset-0 w-full h-full opacity-40" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <pattern id="cityGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D4B483" stroke-width="1"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="100%" height="100%" fill="url(#cityGrid)" />
+                                <!-- Stylized Roads -->
+                                <path d="M-20,60 Q150,90 450,40 T900,110" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+                                <path d="M180,-10 L240,300" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+                                <path d="M480,-10 L420,300" fill="none" stroke="#E89E3C" stroke-width="6" stroke-dasharray="8 6" opacity="0.5"/>
+                            </svg>
+
+                            <!-- Pin Marker -->
+                            <div class="relative z-10 flex flex-col items-center">
+                                <div class="w-14 h-14 rounded-full bg-caramel text-white flex items-center justify-center text-2xl shadow-warm-lg animate-bounce">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div class="mt-2 bg-white/95 backdrop-blur-sm px-5 py-2.5 rounded-2xl shadow-warm border border-crepe-200">
+                                    <p class="font-serifLatin font-bold text-choco-900 text-base">Drywich Crepe</p>
+                                    <p class="text-xs font-bold text-choco-700">N° 123, Marrakesh 40000</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+                        <a href="https://maps.app.goo.gl/QbzG7K9gUDxjJXb66" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-2 bg-choco-900 hover:bg-choco-800 text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow-sm transition-all">
+                            <i class="fa-solid fa-map-location-dot text-crepe-400"></i>
+                            <span>افتح في خرائط جوجل</span>
+                        </a>
+                        <a href="tel:+212772712320"
+                           class="flex items-center justify-center gap-2 bg-crepe-100 hover:bg-crepe-200 text-choco-900 font-bold text-sm py-3.5 px-4 rounded-2xl transition-all">
+                            <i class="fa-solid fa-phone text-caramel"></i>
+                            <span>اتصل بنا الآن</span>
+                        </a>
+                        <a href="https://wa.me/212772712320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Drywich%20Crepe" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow-sm transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>راسلنا واتساب</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. FOOTER ==================== -->
+    <footer class="bg-choco-950 text-crepe-100 pt-12 pb-8 border-t border-choco-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-choco-800/80 items-center">
+                
+                <!-- Brand -->
+                <div class="text-center md:text-right">
+                    <div class="inline-flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-crepe-500 text-choco-950 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-stroopwafel text-lg"></i>
+                        </div>
+                        <span class="font-serifLatin font-bold text-2xl text-white">Drywich Crepe</span>
+                    </div>
+                    <p class="text-sm text-crepe-200/75 mt-3 max-w-xs mx-auto md:mx-0">
+                        درايويتش كريب — وجهتكم المفضلة لألذ كريب، وافل، وقهوة مختصة في قلب مدينة مراكش.
+                    </p>
+                </div>
+
+                <!-- Address & Hours Summary -->
+                <div class="text-center space-y-2 text-sm">
+                    <p class="font-bold text-crepe-400">العنوان وأوقات العمل</p>
+                    <p class="text-crepe-100">رقم 123، مراكش 40000 (N° 123, Marrakesh)</p>
+                    <p class="text-crepe-200/80">الإثنين - السبت: <span class="font-latin" dir="ltr">16:00 - 00:00</span> | الأحد: مغلق</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="flex flex-col sm:flex-row md:justify-end items-center gap-3">
+                    <a href="tel:+212772712320" dir="ltr" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-choco-800 hover:bg-choco-700 text-white font-latin font-semibold text-sm px-5 py-3 rounded-xl transition-colors">
+                        <i class="fa-solid fa-phone text-crepe-400"></i>
+                        <span>07 72 71 23 20</span>
+                    </a>
+                    <a href="https://wa.me/212772712320" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-crepe-200/60">
+                <p>© <span class="font-latin">2026 Drywich Crepe</span> (درايويتش كريب). جميع الحقوق محفوظة.</p>
+                <p>صُنع بكل حب لعشاق الكريب والقهوة في مراكش 🇲🇦</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING CART BAR (Mobile & Desktop Quick Access) ==================== -->
+    <div id="floating-cart-bar" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:left-6 sm:w-96 z-40 transform translate-y-28 opacity-0 pointer-events-none transition-all duration-300">
+        <button onclick="toggleCartDrawer()" class="w-full bg-choco-900 hover:bg-choco-800 text-white p-4 rounded-2xl shadow-warm-lg border border-crepe-500/40 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span id="floating-cart-count" class="bg-crepe-500 text-choco-950 font-latin font-extrabold w-8 h-8 rounded-xl flex items-center justify-center text-sm">0</span>
+                <div class="text-right">
+                    <p class="font-bold text-sm">عرض سلة الطلب</p>
+                    <p class="text-xs text-crepe-200">جاهز للإرسال عبر واتساب</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 font-bold text-crepe-400">
+                <span id="floating-cart-total" class="font-latin text-base">0 MAD</span>
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- ==================== INTERACTIVE WHATSAPP ORDER CART DRAWER ==================== -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-choco-950/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 left-0 bottom-0 w-full max-w-md bg-crepe-50 z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 bg-choco-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-crepe-500/20 text-crepe-400 flex items-center justify-center">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-lg">طلبك من Drywich Crepe</h3>
+                    <p class="text-xs text-crepe-200">عدّل الكمية وأرسل الطلب مباشرة عبر واتساب</p>
+                </div>
+            </div>
+            <button onclick="toggleCartDrawer()" aria-label="إغلاق السلة" class="w-9 h-9 rounded-xl bg-choco-800 hover:bg-choco-700 text-crepe-100 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Body (Cart Items) -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Empty state or items injected via JS -->
+        </div>
+
+        <!-- Order Options & Checkout Footer -->
+        <div id="cart-footer" class="p-5 bg-white border-t border-crepe-200 space-y-4 hidden">
+            <!-- Order Type Selector -->
+            <div>
+                <label class="block text-xs font-bold text-choco-700 mb-2">نوع الطلب (Mode de commande) :</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="setOrderMode('توصيل للمنزل (Delivery)')" data-mode="توصيل للمنزل (Delivery)" class="order-mode-btn active py-2 px-2 rounded-xl text-xs font-bold border border-choco-900 bg-choco-900 text-white transition-all">
+                        🛵 توصيل
+                    </button>
+                    <button type="button" onclick="setOrderMode('سفري (Takeout)')" data-mode="سفري (Takeout)" class="order-mode-btn py-2 px-2 rounded-xl text-xs font-bold border border-crepe-200 bg-crepe-50 text-choco-800 transition-all">
+                        🛍️ سفري
+                    </button>
+                    <button type="button" onclick="setOrderMode('أكل في المحل (Dine-in)')" data-mode="أكل في المحل (Dine-in)" class="order-mode-btn py-2 px-2 rounded-xl text-xs font-bold border border-crepe-200 bg-crepe-50 text-choco-800 transition-all">
+                        🍽️ في المحل
+                    </button>
+                </div>
+            </div>
+
+            <!-- Optional Note / Address -->
+            <div>
+                <input id="order-note" type="text" placeholder="ملاحظة أو عنوان التوصيل بمراكش (اختياري)..." 
+                       class="w-full px-4 py-2.5 rounded-xl bg-crepe-50 border border-crepe-200 text-sm text-choco-900 placeholder:text-choco-600/50 focus:outline-none focus:border-caramel">
+            </div>
+
+            <!-- Total Row -->
+            <div class="flex items-center justify-between pt-2 border-t border-crepe-100">
+                <span class="font-bold text-choco-700">المجموع التقديري:</span>
+                <span id="drawer-total-price" class="font-latin font-black text-2xl text-choco-900">0 MAD</span>
+            </div>
+
+            <!-- Send via WhatsApp Button -->
+            <button onclick="sendWhatsAppOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 px-6 rounded-2xl shadow-warm flex items-center justify-center gap-3 transition-all transform active:scale-98">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>إرسال الطلب عبر واتساب</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification Container (No alert() used!) -->
+    <div id="toast-container" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+        <div class="bg-choco-900 text-white px-5 py-3 rounded-2xl shadow-warm-lg border border-crepe-500/40 flex items-center gap-2.5 text-sm font-bold">
+            <i class="fa-solid fa-circle-check text-crepe-400"></i>
+            <span id="toast-message">تمت الإضافة إلى الطلب</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Menu Items Database (Authentic Marrakesh Crêperie Selection)
+        const menuItems = [
+            {
+                id: 1,
+                category: 'sweet',
+                arName: 'كريب نوتيلا وموز',
+                frName: 'Crêpe Nutella Banane',
+                desc: 'كريب فرنسي ذهبي محشو بشوكولاتة نوتيلا الأصلية وشرائح الموز الطازج.',
+                price: 25,
+                badge: 'الأكثر طلباً 🔥',
+                icon: 'fa-stroopwafel'
+            },
+            {
+                id: 2,
+                category: 'sweet',
+                arName: 'كريب لوتس بيسكوف',
+                frName: 'Crêpe Lotus Biscoff',
+                desc: 'كريمة اللوتس الغنية مع بسكويت بيسكوف المقرمش وصوص الكراميل الدافئ.',
+                price: 30,
+                badge: 'مميز ✨',
+                icon: 'fa-cookie-bite'
+            },
+            {
+                id: 3,
+                category: 'sweet',
+                arName: 'كريب أملو وعسل بلدي',
+                frName: 'Crêpe Amlou & Miel Pur',
+                desc: 'لمسة مغربية أصيلة بأملو اللوز المحمص، زيت أركان، والعسل الحر.',
+                price: 32,
+                badge: 'توقيع المحل 🇲🇦',
+                icon: 'fa-jar'
+            },
+            {
+                id: 4,
+                category: 'sweet',
+                arName: 'كريب كيندر بوينو وفراولة',
+                frName: 'Crêpe Kinder & Fraise',
+                desc: 'شوكولاتة كيندر الذائبة مع قطع الفراولة الطازجة ورشة مكسرات محمصة.',
+                price: 32,
+                badge: null,
+                icon: 'fa-heart'
+            },
+            {
+                id: 5,
+                category: 'savory',
+                arName: 'كريب دجاج وجبن كريمي',
+                frName: 'Crêpe Poulet Fromage',
+                desc: 'صدر دجاج متبل ومشوي مع صلصة الجبن الكريمي، الموتزاريلا، ولمسة أعشاب.',
+                price: 35,
+                badge: 'مالح لذيذ 🧀',
+                icon: 'fa-drumstick-bite'
+            },
+            {
+                id: 6,
+                category: 'savory',
+                arName: 'كريب ميكس أجبان ولحم مدخن',
+                frName: 'Crêpe 3 Fromages & Dinde Fumée',
+                desc: 'مزيج الموتزاريلا، الشيدر، والجبن الأحمر مع شرائح الديك الرومي المدخن.',
+                price: 38,
+                badge: null,
+                icon: 'fa-cheese'
+            },
+            {
+                id: 7,
+                category: 'waffle',
+                arName: 'وافل شوكولاتة بلجيكية',
+                frName: 'Gaufre Chocolat Belge',
+                desc: 'وافل مقرمش من الخارج وهش من الداخل مغطى بالشوكولاتة البلجيكية الفاخرة.',
+                price: 28,
+                badge: 'مقرمش 🧇',
+                icon: 'fa-border-all'
+            },
+            {
+                id: 8,
+                category: 'waffle',
+                arName: 'ميني بانكيك دريم بوكس',
+                frName: 'Mini Pancakes Mix (12 pcs)',
+                desc: '12 قطعة ميني بانكيك طرية بصوص النوتيلا، الشوكولاتة البيضاء، واللوتس.',
+                price: 30,
+                badge: 'للمشاركة',
+                icon: 'fa-layer-group'
+            },
+            {
+                id: 9,
+                category: 'drinks',
+                arName: 'إسبريسو مختص',
+                frName: 'Espresso Spécialité',
+                desc: 'قهوة محمصة بعناية بقوام غني وكريما ذهبية مثالية مع الحلويات.',
+                price: 15,
+                badge: null,
+                icon: 'fa-mug-hot'
+            },
+            {
+                id: 10,
+                category: 'drinks',
+                arName: 'كابتشينو / لاتيه ارت',
+                frName: 'Cappuccino / Caffè Latte',
+                desc: 'إسبريسو مع رغوة حليب مخملية ناعمة.',
+                price: 20,
+                badge: null,
+                icon: 'fa-mug-saucer'
+            },
+            {
+                id: 11,
+                category: 'drinks',
+                arName: 'عصير أفوكادو بالمكسرات',
+                frName: 'Jus d’Avocat Fruits Secs',
+                desc: 'عصير أفوكادو طازج وكريمي مزين باللوز، الكاجو، والعسل.',
+                price: 25,
+                badge: 'طازج 🥑',
+                icon: 'fa-blender'
+            }
+        ];
+
+        // Application State
+        let cart = [];
+        let currentCategory = 'all';
+        let selectedOrderMode = 'توصيل للمنزل (Delivery)';
+        const WHATSAPP_NUMBER = '212772712320';
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+            updateLiveOpeningStatus();
+        });
+
+        // Render Menu Cards
+        function renderMenu(category) {
+            currentCategory = category;
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-3xl p-6 shadow-warm border border-crepe-200/70 hover:border-crepe-400 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-crepe-100 text-caramel group-hover:bg-choco-900 group-hover:text-crepe-400 transition-colors flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            ${item.badge ? `<span class="text-xs font-bold bg-crepe-100 text-choco-900 px-3 py-1 rounded-full border border-crepe-200">${item.badge}</span>` : ''}
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-choco-900">${item.arName}</h3>
+                        <p class="font-latin text-xs font-semibold text-caramel mb-2">${item.frName}</p>
+                        <p class="text-sm text-choco-700/80 leading-relaxed mb-5">${item.desc}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-crepe-100 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="font-latin font-black text-xl text-choco-900">${item.price}</span>
+                            <span class="text-xs font-bold text-choco-600 mr-1">درهم</span>
+                        </div>
+                        <button onclick="addToCart(${item.id})" 
+                                class="inline-flex items-center gap-2 bg-choco-900 hover:bg-caramel text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm active:scale-95">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>أضف للطلب</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Menu Tabs
+        function filterMenu(category) {
+            document.querySelectorAll('.menu-tab').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'menu-tab active px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-choco-900 text-white shadow-md';
+                } else {
+                    btn.className = 'menu-tab px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-white text-choco-800 hover:bg-crepe-100 border border-crepe-200';
+                }
+            });
+            renderMenu(category);
+        }
+
+        // Cart Management
+        function addToCart(itemId) {
+            const product = menuItems.find(i => i.id === itemId);
+            if (!product) return;
+
+            const existing = cart.find(i => i.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`تمت إضافة "${product.arName}" إلى طلبك`);
+        }
+
+        function updateItemQty(itemId, delta) {
+            const index = cart.findIndex(i => i.id === itemId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Update Header Badge
+            const headerBadge = document.getElementById('header-cart-badge');
+            if (totalItems > 0) {
+                headerBadge.textContent = totalItems;
+                headerBadge.classList.remove('hidden');
+            } else {
+                headerBadge.classList.add('hidden');
+            }
+
+            // Update Floating Cart Bar
+            const floatingBar = document.getElementById('floating-cart-bar');
+            if (totalItems > 0) {
+                document.getElementById('floating-cart-count').textContent = totalItems;
+                document.getElementById('floating-cart-total').textContent = `${totalPrice} MAD`;
+                floatingBar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+            } else {
+                floatingBar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+            }
+
+            // Update Drawer Items
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-20 h-20 rounded-full bg-crepe-100 text-crepe-500 flex items-center justify-center text-3xl mb-4">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <h4 class="font-extrabold text-choco-900 text-lg">سلة الطلب فارغة حالياً</h4>
+                        <p class="text-sm text-choco-600 mt-1 mb-6">اختر من قائمتنا اللذيذة وأضف أطباقك المفضلة لإرسال الطلب عبر واتساب.</p>
+                        <button onclick="toggleCartDrawer()" class="bg-choco-900 text-white font-bold text-sm px-6 py-3 rounded-xl">
+                            تصفح القائمة
+                        </button>
+                    </div>
+                `;
+            } else {
+                footer.classList.remove('hidden');
+                document.getElementById('drawer-total-price').textContent = `${totalPrice} MAD`;
+
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-white p-4 rounded-2xl border border-crepe-200 flex items-center justify-between gap-3 shadow-xs">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-choco-900 text-sm">${item.arName}</h4>
+                            <p class="font-latin text-xs text-caramel font-semibold">${item.price} MAD × ${item.qty}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-crepe-100 p-1 rounded-xl">
+                            <button onclick="updateItemQty(${item.id}, -1)" aria-label="نقص الكمية" class="w-7 h-7 rounded-lg bg-white text-choco-900 hover:bg-choco-900 hover:text-white font-bold flex items-center justify-center transition-colors">
+                                -
+                            </button>
+                            <span class="font-latin font-bold text-sm w-5 text-center">${item.qty}</span>
+                            <button onclick="updateItemQty(${item.id}, 1)" aria-label="زيادة الكمية" class="w-7 h-7 rounded-lg bg-white text-choco-900 hover:bg-choco-900 hover:text-white font-bold flex items-center justify-center transition-colors">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Order Mode Selection
+        function setOrderMode(mode) {
+            selectedOrderMode = mode;
+            document.querySelectorAll('.order-mode-btn').forEach(btn => {
+                if (btn.dataset.mode === mode) {
+                    btn.className = 'order-mode-btn active py-2 px-2 rounded-xl text-xs font-bold border border-choco-900 bg-choco-900 text-white transition-all';
+                } else {
+                    btn.className = 'order-mode-btn py-2 px-2 rounded-xl text-xs font-bold border border-crepe-200 bg-crepe-50 text-choco-800 transition-all';
+                }
+            });
+        }
+
+        // Build & Open WhatsApp Message
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) return;
+
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const note = document.getElementById('order-note').value.trim();
+
+            let message = `السلام عليكم *Drywich Crepe* 👋\n`;
+            message += `بغيت نطلب من عندكم:\n\n`;
+            
+            cart.forEach(item => {
+                message += `▪️ ${item.qty}x ${item.arName} (${item.frName}) — ${item.price * item.qty} MAD\n`;
+            });
+
+            message += `\n💰 *المجموع التقديري:* ${totalPrice} درهم (MAD)\n`;
+            message += `📦 *طريقة الاستلام:* ${selectedOrderMode}\n`;
+            if (note) {
+                message += `📝 *ملاحظة / العنوان:* ${note}\n`;
+            }
+            message += `\nشكراً لكم!`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // UI Drawers & Menus
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                updateCartUI();
+                drawer.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Custom Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-container');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2400);
+        }
+
+        // Live Opening Status Check (Marrakesh / Morocco Time UTC+1)
+        function updateLiveOpeningStatus() {
+            try {
+                const now = new Date();
+                // Get Morocco local time
+                const moroccoTime = new Date(now.toLocaleString('en-US', { timeZone: 'Africa/Casablanca' }));
+                const day = moroccoTime.getDay(); // 0 = Sunday, 1 = Monday ... 6 = Saturday
+                const hour = moroccoTime.getHours();
+
+                const dot = document.getElementById('live-status-dot');
+                const text = document.getElementById('live-status-text');
+                const badge = document.getElementById('schedule-badge');
+
+                if (day === 0) {
+                    // Sunday: Closed
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+                    text.textContent = 'المحل مغلق اليوم (الأحد) — نلقاكم غداً على الساعة 16:00';
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+                    badge.textContent = 'مغلق اليوم';
+                } else if (hour >= 16 && hour <= 23) {
+                    // Monday - Saturday, 16:00 - 00:00
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+                    text.textContent = 'مفتوح الآن لاستقبالكم وطلباتكم حتى منتصف الليل (00:00)';
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+                    badge.textContent = 'مفتوح الآن';
+                } else {
+                    // Monday - Saturday before 16:00
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+                    text.textContent = 'يفتح اليوم على الساعة 16:00 مساءً إلى 00:00 ليلاً';
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                    badge.textContent = 'يفتح 16:00';
+                }
+            } catch (e) {
+                // Fallback if timezone API is restricted
+            }
+        }
+    </script>
+</body>
+</html>
